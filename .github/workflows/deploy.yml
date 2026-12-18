@@ -21,13 +21,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Place honeypot decoy
-        env:
-          BACKEND_URL: ${{ vars.HONEYPOT_BACKEND_URL }}
-          BACKEND_API_KEY: ${{ secrets.HONEYPOT_BACKEND_API_KEY }}
-          PATH_PREFIX: src
-        run: python3 .github/scripts/place_honeypot_decoy.py
-
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
