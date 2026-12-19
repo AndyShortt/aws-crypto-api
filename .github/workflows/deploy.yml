@@ -31,6 +31,8 @@ jobs:
           aws-region: us-east-1
 
       - uses: aws-actions/setup-sam@v2
+        with:
+          version: 1.170.0
 
       - name: Deploy west KMS key stack (us-west-2)
         run: |
